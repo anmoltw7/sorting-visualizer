@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Sorting Visualizer</title>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4299e1', 
+                        secondary: '#63b3ed', 
+                        accent: '#81e6d9', 
+                        background: '#1a202c',
+                        card: '#2d3748', 
+                        text: '#cbd5e0', 
+                        'text-secondary': '#a0aec0',
+                        danger: '#ef4444', 
+                        success: '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-background text-text font-sans flex flex-col items-center min-h-screen py-12 px-4 antialiased">
+
+    <header class="mb-8 text-center">
+        <h1 class="text-5xl font-extrabold text-white leading-tight mb-2">Advanced Sorting Visualizer</h1>
+        <p class="text-lg text-text-secondary">Watch algorithms bring order to chaos.</p>
+    </header>
+
+    <div id="controls" class="w-full max-w-7xl p-8 bg-card rounded-2xl shadow-2xl mb-8 border border-gray-700">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <div class="flex flex-col gap-2 justify-center">
+                <label for="sizeSlider" class="font-semibold text-lg text-text-secondary">Array Size: <span id="sizeValue" class="font-bold text-primary">100</span></label>
+                <input type="range" id="sizeSlider" min="10" max="300" value="100" 
+                       class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+
+            <!-- Speed Slider --><div class="flex flex-col gap-2 justify-center">
+                <label for="speedSlider" class="font-semibold text-lg text-text-secondary">Speed: <span id="speedValue" class="font-bold text-accent">20ms</span></label>
+                <input type="range" id="speedSlider" min="1" max="500" value="20" 
+                       class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent">
+            </div>
+
+            <!-- Generate Button --><div class="flex items-end">
+                <button id="generateButton" 
+                        class="w-full bg-success hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transition-all duration-200 ease-in-out 
+                               transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-success active:bg-green-800"
+                               aria-label="Generate a new random array">
+                    Generate New Array
+                </button>
+            </div>
+            
+            <!-- Stop Button --><div class="flex items-end">
+                <button id="stopButton" 
+                        class="w-full bg-danger hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transition-all duration-200 ease-in-out 
+                               transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-danger active:bg-red-800"
+                               aria-label="Stop the current sort">
+                    Stop Sort
+                </button>
+            </div>
+            
+            <!-- Algorithm Buttons -->
+            <button id="bubbleSortButton" data-algo="bubbleSort"
+                    class="sort-btn w-full bg-primary hover:bg-secondary text-white font-bold py-3 px-4 rounded-lg shadow-md transition-all duration-200 ease-in-out 
+                           transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary active:bg-blue-700"
+                           aria-label="Start Bubble Sort algorithm">
+                Bubble Sort
+            </button>
+            <button id="selectionSortButton" data-algo="selectionSort"
+                    class="sort-btn w-full bg-primary hover:bg-secondary text-white font-bold py-3 px-4 rounded-lg shadow-md transition-all duration-200 ease-in-out 
+                           transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary active:bg-blue-700"
+                           aria-label="Start Selection Sort algorithm">
+                Selection Sort
+            </button>
+            <button id="insertionSortButton" data-algo="insertionSort"
+                    class="sort-btn w-full bg-primary hover:bg-secondary text-white font-bold py-3 px-4 rounded-lg shadow-md transition-all duration-200 ease-in-out 
+                           transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary active:bg-blue-700"
+                           aria-label="Start Insertion Sort algorithm">
+                Insertion Sort
+            </button>
+            <button id="quickSortButton" data-algo="quickSort"
+                    class="sort-btn w-full bg-primary hover:bg-secondary text-white font-bold py-3 px-4 rounded-lg shadow-md transition-all duration-200 ease-in-out 
+                           transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary active:bg-blue-700"
+                           aria-label="Start Quick Sort algorithm">
+                Quick Sort
+            </button>
+            <button id="mergeSortButton" data-algo="mergeSort"
+                    class="sort-btn w-full bg-primary hover:bg-secondary text-white font-bold py-3 px-4 rounded-lg shadow-md transition-all duration-200 ease-in-out 
+                           transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary active:bg-blue-700"
+                           aria-label="Start Merge Sort algorithm">
+                Merge Sort
+            </button>
+            <button id="heapSortButton" data-algo="heapSort"
+                    class="sort-btn w-full bg-primary hover:bg-secondary text-white font-bold py-3 px-4 rounded-lg shadow-md transition-all duration-200 ease-in-out 
+                           transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary active:bg-blue-700"
+                           aria-label="Start Heap Sort algorithm">
+                Heap Sort
+            </button>
+        </div>
+    </div>
+
+    <!-- Algorithm Info Panel --><div id="infoPanel" class="w-full max-w-7xl p-6 bg-card rounded-2xl shadow-xl mb-12 border border-gray-700 text-text">
+        <h3 class="text-2xl font-bold text-white mb-4">Algorithm Information</h3>
+        <div id="infoContent" class="text-lg">
+            <p id="infoPlaceholder" class="text-text-secondary">Click a sort button to see its details here.</p>
+            <div id="infoDetails" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h4 class="font-semibold text-primary">Algorithm: <span id="infoName" class="font-normal text-text"></span></h4>
+                    <h4 class="font-semibold text-primary mt-2">Space Complexity: <span id="infoSpace" class="font-normal text-text"></span></h4>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-primary">Time Complexity:</h4>
+                    <ul class="list-disc list-inside ml-2">
+                        <li>Best: <span id="infoTimeBest" class="font-normal text-text"></span></li>
+                        <li>Average: <span id="infoTimeAvg" class="font-normal text-text"></span></li>
+                        <li>Worst: <span id="infoTimeWorst" class="font-normal text-text"></span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bar Container --><div id="barContainer" 
+         class="w-full max-w-7xl h-[550px] flex items-end justify-center bg-card rounded-xl shadow-inner p-4 gap-[2px] border border-gray-700 relative overflow-hidden"
+         role="presentation" aria-label="Sorting bars visualization area">
+        <!-- Bars will be generated here by JavaScript --><div id="sortingMessage" class="absolute inset-0 flex items-center justify-center bg-card bg-opacity-90 z-10 hidden text-2xl font-semibold text-primary">
+            Sorting in progress...
+        </div>
+    </div>
+
+    <footer class="mt-12 text-center text-text-secondary text-sm">
+        <p>&copy; <span id="currentYear"></span> Sorting Visualizer. Built with <span class="text-red-500">&hearts;</span> and JavaScript.</p>
+        <p class="mt-1">Explore, learn, and visualize algorithms.</p>
+    </footer>
+
+   <script type="module" src="js/main.js" defer></script>
+</body>
+</html>
+
+
+

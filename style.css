@@ -1,0 +1,101 @@
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 10px; 
+    border-radius: 5px;
+    background: theme('colors.gray.700');
+    outline: none;
+    opacity: 0.8;
+    transition: opacity .2s ease-in-out;
+}
+input[type="range"]:hover {
+    opacity: 1;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px; /* Larger thumb */
+    height: 24px;
+    border-radius: 50%;
+    background: theme('colors.primary');
+    cursor: grab;
+    border: 3px solid theme('colors.card');
+    box-shadow: 0 0 0 2px theme('colors.primary');
+    transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+}
+input[type="range"]::-webkit-slider-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: theme('colors.primary');
+    cursor: grab;
+    border: 3px solid theme('colors.card');
+    box-shadow: 0 0 0 2px theme('colors.primary');
+    transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+}
+input[type="range"]::-moz-range-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+
+#speedSlider::-webkit-slider-thumb {
+    background: theme('colors.accent');
+    box-shadow: 0 0 0 2px theme('colors.accent');
+}
+#speedSlider::-moz-range-thumb {
+    background: theme('colors.accent');
+    box-shadow: 0 0 0 2px theme('colors.accent');
+}
+
+
+/* Bar styles */
+.bar {
+    transition: height 0.05s ease-out, background-color 0.15s ease-out; 
+    min-width: 1px; 
+    flex-shrink: 1;
+}
+
+
+.bar.bg-purple-600 {
+    transition: background-color 0.2s ease-in-out;
+}
+
+
+.bar.fully-sorted {
+    animation: pulse-sorted 0.8s ease-out forwards;
+}
+
+@keyframes pulse-sorted {
+    0% { transform: scaleY(1); opacity: 0.8; }
+    50% { transform: scaleY(1.02); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Responsive adjustments for bar gap */
+@media (max-width: 768px) {
+    #barContainer {
+        gap: 1px;
+    }
+}
+@media (max-width: 480px) {
+    #barContainer {
+        gap: 0.5px;
+    }
+    .bar {
+        min-width: 0.5px;
+    }
+}
+
+/* Prevent text selection when rapid clicking on elements */
+body {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
