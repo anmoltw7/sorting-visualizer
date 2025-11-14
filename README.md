@@ -37,7 +37,7 @@ This project is a static website and requires no complex setup or dependencies.
 
 1.  **Clone the repository**
     ```sh
-    git clone [https://github.com/your-username/sorting-visualizer-repo.git](https://github.com/your-username/sorting-visualizer-repo.git)
+    git clone [https://github.com/anmoltw7/sorting-visualizer-repo.git](https://github.com/anmoltw7/sorting-visualizer-repo.git)
     ```
 2.  **Navigate to the project directory**
     ```sh
